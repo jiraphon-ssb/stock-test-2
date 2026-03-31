@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Vision — ศูนย์บัญชาการข้อมูลผู้บริหาร</title>
+    <meta name="description" content="Visual-First Executive KPI Command Center">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- CENTERED MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closePanel()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-status-bar bar-success" id="modal-status-bar"></div>
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title-super" id="panel-super">DIAGNOSTIC HUB</div>
+                    <h2 class="panel-title" id="panel-title">Indicator Name</h2>
+                </div>
+                <button class="panel-close-btn" onclick="closePanel()"><i class="ph ph-x"></i></button>
+            </div>
+
+            <div class="panel-body">
+                <!-- 1. HERO STATUS CARD -->
+                <div class="panel-hero-card">
+                    <div>
+                        <h3 style="font-weight:700; color:var(--text-sec); margin-bottom:8px">สถานะปัจจุบัน</h3>
+                        <p class="panel-desc" id="panel-desc" style="margin-bottom:0; font-weight:500">-</p>
+                    </div>
+                    <div class="hero-health-score">
+                        <div class="health-label">HEALTH SCORE</div>
+                        <div class="health-val" id="panel-value">0</div>
+                    </div>
+                </div>
+
+                <!-- 2. DIAGNOSTIC GRID -->
+                <div class="diagnostic-grid">
+                    <div class="diag-card">
+                        <div class="diag-lbl"><i class="ph-fill ph-target"></i> เป้าหมาย (Target)</div>
+                        <div class="diag-val" id="panel-target">-</div>
+                    </div>
+                    <div class="diag-card">
+                        <div class="diag-lbl"><i class="ph-fill ph-database"></i> แหล่งข้อมูล</div>
+                        <div class="diag-val" id="panel-source">-</div>
+                    </div>
+                </div>
+
+                <!-- 3. VISUAL FORMULA -->
+                <h3 class="section-heading" style="margin-bottom:12px"><i class="ph ph-function"></i> ตรรกะการคำนวณ</h3>
+                <div class="visual-formula" id="panel-visual-formula"></div>
+
+                <!-- 4. ACTION GUIDE CARDS -->
+                <h3 class="section-heading" style="margin-bottom:12px"><i class="ph ph-lightning"></i> คู่มือการตัดสินใจสำหรับ CEO</h3>
+                <div id="panel-conditions"></div>
+            </div>
+
+            <!-- 5. EXECUTIVE FOOTER -->
+            <div class="panel-footer">
+                <button class="exec-btn btn-primary" onclick="alert('ระบบกำลังส่งรายงานสรุปให้ทีมงาน...')">
+                    <i class="ph-fill ph-paper-plane-tilt"></i> สั่งการด่วน
+                </button>
+                <button class="exec-btn btn-outline" onclick="closePanel()">
+                    <i class="ph ph-x"></i> ปิด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        
+        <!-- TOP NAVIGATION -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo">SOVEREIGN <span class="brand-accent">EXECUTIVE</span></div>
+                <div class="overall-score-pill" id="overall-score">
+                    <div class="health-ring" id="health-ring">
+                        <svg viewBox="0 0 36 36">
+                            <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+                            <circle class="ring-fill" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="94.2" id="ring-fill-el"></circle>
+                        </svg>
+                        <span class="ring-text" id="ring-text">—</span>
+                    </div>
+                    HEALTH
+                </div>
+                <div class="status-pill">
+                    <div class="live-dot"></div> ข้อมูล ณ มี.ค. 2026
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="month-filter">
+                    <i class="ph-fill ph-calendar"></i>
+                    <select id="month-select" onchange="changeMonth(this.value)">
+                        <option value="current">สรุปภาพรวมรายปี 2026</option>
+                        <option value="mar">มีนาคม 2026</option>
+                        <option value="feb">กุมภาพันธ์ 2026</option>
+                        <option value="jan">มกราคม 2026</option>
+                    </select>
+                </div>
+                <button class="action-btn" onclick="document.getElementById('file-upload').click()">
+                    <i class="ph ph-cloud-arrow-up"></i> อัปเดตข้อมูล
+                </button>
+                <input type="file" id="file-upload" accept=".csv,.xlsx" onchange="handleFileUpload(event)" style="display:none">
+            </div>
+        </nav>
+
+        <main class="dashboard-content" id="dashboard-main">
+            
+            <!-- DOMAIN 1: STRATEGIC & FINANCIAL COMMAND -->
+            <div class="domain-section">
+                <div class="domain-header">
+                    <div class="domain-title"><i class="ph-fill ph-crown"></i> ศูนย์สั่งการกลยุทธ์และการเงิน</div>
+                    <div class="domain-subtitle">Strategic & Financial Performance Command</div>
+                    <div class="domain-insight" id="insight-strategic">กำลังประมวลผลข้อมูลกลยุทธ์...</div>
+                </div>
+                
+                <section class="north-star-grid" id="north-star">
+                    <!-- Injected via JS -->
+                </section>
+
+                <div class="strategic-grid">
+                    <!-- 1. Financial Trend Line -->
+                    <div class="card premium-card box-financial" style="cursor:pointer" onclick="openCustomModal('fin')">
+                        <div class="card-head">
+                            <h2 class="card-title">สรุปสถานะทางการเงิน (Financial)</h2>
+                            <div class="card-subtitle">เปรียบเทียบรายได้จริง กับ ฐานค่าใช้จ่ายดำเนินงาน</div>
+                        </div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon green"><i class="ph-fill ph-chart-line-up"></i></div>
+                            <div><div class="hero-number" id="fin-hero-rev">1.85M ฿</div><div class="hero-label">ยอดขายรวมเดือนล่าสุด</div></div>
+                        </div>
+                        <div class="chart-container-large">
+                            <canvas id="finChart"></canvas>
+                        </div>
+                        <div class="card-footnote" id="fin-footnote">💡 <span class="fn-success">ยอดขายสูงกว่าเพดานค่าใช้จ่าย 48%</span> — บริษัทมีกำไรก้อนโต เหมาะขยายลงทุน</div>
+                    </div>
+                    <!-- 2. Overall Radar Balance -->
+                    <div class="card premium-card box-radar" style="cursor:pointer" onclick="openCustomModal('radar')">
+                        <div class="card-alert-badge badge-warning"><i class="ph-fill ph-warning"></i> จุดอ่อน: Operations</div>
+                        <div class="card-head">
+                            <h2 class="card-title">ความสมดุลองค์กร 5 มิติ</h2>
+                            <div class="card-subtitle">Corporate Balance Matrix</div>
+                        </div>
+                        <div class="chart-container-small" style="height:220px; margin-top:12px">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <div class="card-footnote">💡 <span class="fn-danger">ฝั่งผลิต/คลังยุบตัว</span> เพราะ Dead Stock จม — <span class="fn-success">QC + ลอจิสติกส์ชดเชยได้ดี</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOMAIN 2: PRODUCTION & QUALITY FLOOR -->
+            <div class="domain-section highlight-production">
+                <div class="domain-header">
+                    <div class="domain-title"><i class="ph-fill ph-factory"></i> ประสิทธิภาพสายผลิตและคุณภาพ</div>
+                    <div class="domain-subtitle">Production Floor & Quality Intelligence</div>
+                    <div class="domain-insight" id="insight-production">วิเคราะห์สถานะ QC และการจัดส่ง...</div>
+                </div>
+                
+                <div class="production-grid">
+                    <!-- 1. Quality & QC Deep Dive (DFT) -->
+                    <div class="card premium-card box-dft" style="cursor:pointer" onclick="openCustomModal('dft')">
+                        <div class="card-alert-badge badge-success"><i class="ph-fill ph-seal-check"></i> เกรด A</div>
+                        <div class="card-head">
+                            <h2 class="card-title">ศูนย์ควบคุมคุณภาพสกรีน (QC)</h2>
+                            <div class="card-subtitle">เจาะลึกอัตราของเสียโรงงาน (DFT Metrics)</div>
+                        </div>
+                        <div class="dft-hero">
+                            <div class="dft-big-stat" id="dft-total-screened">-</div>
+                            <div class="dft-sub-text">จำนวนสกรีนรวม (Total Screened)</div>
+                        </div>
+                        <div class="dft-breakdown">
+                            <div class="dft-box danger"><div class="dft-val" id="dft-wrong">-</div><div class="dft-lbl">สกรีนผิด</div></div>
+                            <div class="dft-box warning"><div class="dft-val" id="dft-salvaged">-</div><div class="dft-lbl">ปรับแก้ได้</div></div>
+                            <div class="dft-box danger-dark"><div class="dft-val" id="dft-scrap">-</div><div class="dft-lbl">ทิ้งสูญเสีย</div></div>
+                            <div class="dft-box info"><div class="dft-val" id="dft-per-order">-</div><div class="dft-lbl">เสีย/ออเดอร์</div></div>
+                        </div>
+                        <div style="margin-top:20px;">
+                            <div class="progress-lbl">
+                                <span style="font-size:12px;font-weight:600;color:var(--text-sec)">OVERALL DEFECT RATE</span>
+                                <span id="dft-rate" style="font-weight:700">-</span>
+                            </div>
+                            <div class="progress-track" style="height:10px;border-radius:5px">
+                                <div class="progress-fill" id="dft-rate-bar" style="width:0%;border-radius:5px"></div>
+                            </div>
+                        </div>
+                        <div class="card-footnote">✅ ของเสียรวม <span class="fn-success">ต่ำกว่าเกณฑ์</span> — แต่ <span class="fn-danger">Scrap 12 ตัว</span> ต้องสั่ง QC รายงานสาเหตุ</div>
+                    </div>
+                    <!-- 2. Operations & Stock Bar -->
+                    <div class="chart-widget" onclick="openCustomModal('radar')">
+                        <div class="card-alert-badge badge-danger"><i class="ph-fill ph-skull"></i> Dead Stock วิกฤต</div>
+                        <div class="cw-head">
+                            <div class="cw-icon" style="background:#FFF7ED;color:#EA580C"><i class="ph-fill ph-stack"></i></div>
+                            <div><div class="cw-title">ประสิทธิภาพปฏิบัติการคลัง</div><div class="cw-sub">Operations & Stock Hub</div></div>
+                        </div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon red"><i class="ph-fill ph-arrows-left-right"></i></div>
+                            <div><div class="hero-number">0.93x</div><div class="hero-label">Inventory Turnover — ต่ำกว่ามาตรฐาน</div></div>
+                        </div>
+                        <div class="cw-canvas-wrap" style="height:240px"><canvas id="chartOpsHealth"></canvas></div>
+                        <div class="card-footnote">🔴 <span class="fn-danger">สินค้าค้างคลัง 85.8%</span> — Turnover ต่ำ 0.93x ต้องเร่งระบายด่วน</div>
+                    </div>
+                    <!-- 3. Logistics Radar -->
+                    <div class="chart-widget" onclick="openCustomModal('logistics')">
+                        <div class="card-alert-badge badge-success"><i class="ph-fill ph-check-circle"></i> OTD 97.8%</div>
+                        <div class="cw-head">
+                            <div class="cw-icon" style="background:#F0FDF4;color:#16A34A"><i class="ph-fill ph-truck"></i></div>
+                            <div><div class="cw-title">ประสิทธิภาพจัดส่ง</div><div class="cw-sub">Logistics Performance</div></div>
+                        </div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon green"><i class="ph-fill ph-package"></i></div>
+                            <div><div class="hero-number">1.2 วัน</div><div class="hero-label">Fulfillment Lead Time — แพ็คฉับไว</div></div>
+                        </div>
+                        <div class="cw-canvas-wrap" style="height:240px"><canvas id="chartLogistics"></canvas></div>
+                        <div class="card-footnote">✅ <span class="fn-success">ส่งตรงเวลา 97.8%</span> ค่าส่ง 6.55 ฿/ตัว — ขอชมฝ่ายลอจิสติกส์!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOMAIN 3: MARKET & PRODUCT INTELLIGENCE -->
+            <div class="domain-section">
+                <div class="domain-header">
+                    <div class="domain-title"><i class="ph-fill ph-chart-line-up"></i> วิเคราะห์ตลาดและสินค้าเชิงลึก</div>
+                    <div class="domain-subtitle">Market Trends & Product Intelligence Hub</div>
+                    <div class="domain-insight" id="insight-market">ตรวจสอบความนิยมและสมดุลสินค้า...</div>
+                </div>
+                
+                <div class="market-grid-top">
+                    <!-- Color -->
+                    <div class="card premium-card" style="cursor:pointer" onclick="openCustomModal('color')">
+                        <div class="card-head"><h2 class="card-title">สถิติสีเสื้อยอดฮิต</h2><div class="card-subtitle">Color Popularity</div></div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon blue"><i class="ph-fill ph-trophy"></i></div>
+                            <div><div class="hero-number" id="color-hero">สีดำ — 2,985 ตัว</div><div class="hero-label">ครองส่วนแบ่ง 78%</div></div>
+                        </div>
+                        <div class="color-card-layout">
+                            <div class="chart-container-small" style="height:180px"><canvas id="colorChart"></canvas></div>
+                            <div class="mini-ranking" id="color-ranking">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+                        <div class="card-footnote">💡 <span class="fn-highlight">สีดำ + หลากสี</span> รวมกัน <span class="fn-success">93%</span> — เน้นสั่งผ้า 2 สีนี้</div>
+                    </div>
+                    <!-- Size -->
+                    <div class="card premium-card" style="cursor:pointer" onclick="openCustomModal('size')">
+                        <div class="card-alert-badge badge-danger"><i class="ph-fill ph-warning"></i> M สต๊อกเกิน 4x</div>
+                        <div class="card-head"><h2 class="card-title">ความต้องการตามไซซ์</h2><div class="card-subtitle">Size Demand vs Stock</div></div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon yellow"><i class="ph-fill ph-t-shirt"></i></div>
+                            <div><div class="hero-number">ขายดีที่สุด: L (734 ตัว)</div><div class="hero-label">ไซซ์ XL ใกล้หมดคลัง</div></div>
+                        </div>
+                        <div class="chart-container-small" style="height:200px"><canvas id="sizeChart"></canvas></div>
+                        <div class="card-footnote"><span class="fn-danger">🔴 M สต๊อกบวม 2,694</span> | <span class="fn-warning">🟡 XL ใกล้หมด</span> | 🟢 L สมดุลดี</div>
+                    </div>
+                    <!-- Pattern -->
+                    <div class="card premium-card" style="cursor:pointer" onclick="openCustomModal('pattern')">
+                        <div class="card-alert-badge badge-danger"><i class="ph-fill ph-prohibit"></i> Dead Stock 3 ลาย</div>
+                        <div class="card-head"><h2 class="card-title">สมรภูมิลายสกรีน</h2><div class="card-subtitle">Pattern Performance</div></div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon green"><i class="ph-fill ph-crown"></i></div>
+                            <div><div class="hero-number">🏆 ชบา 1,166 ตัว</div><div class="hero-label">Cash Cow อันดับ 1</div></div>
+                        </div>
+                        <div class="chart-container-small" style="height:200px"><canvas id="patternChart"></canvas></div>
+                        <div class="card-footnote"><span class="fn-success">🏆 ชบา+จันทร์ Cash Cow</span> | <span class="fn-danger">🔴 ราษฎร์ภักดี ยอด 0 หยุดพิมพ์!</span></div>
+                    </div>
+                </div>
+
+                <div class="market-grid-bottom">
+                    <!-- Financial KPIs Horizontal -->
+                    <div class="chart-widget" onclick="openCustomModal('fin')">
+                        <div class="cw-head">
+                            <div class="cw-icon" style="background:#EFF6FF;color:#2563EB"><i class="ph-fill ph-coin"></i></div>
+                            <div><div class="cw-title">ตัวชี้วัดการเงินเชิงลึก</div><div class="cw-sub">Deep Finance KPI Health</div></div>
+                        </div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon blue"><i class="ph-fill ph-heartbeat"></i></div>
+                            <div><div class="hero-number" id="fin-kpi-score">72/100</div><div class="hero-label">คะแนนสุขภาพการเงินรวม</div></div>
+                        </div>
+                        <div class="cw-canvas-wrap" style="height:200px"><canvas id="chartFinHealth"></canvas></div>
+                        <div class="card-footnote">🔴 <span class="fn-danger">รายได้ต่อพนักงานต่ำสุด</span> — ต้องเพิ่มประสิทธิภาพแรงงาน</div>
+                    </div>
+                    <!-- Sales Polar Area -->
+                    <div class="chart-widget" onclick="openCustomModal('stock')">
+                        <div class="cw-head">
+                            <div class="cw-icon" style="background:#FDF4FF;color:#A855F7"><i class="ph-fill ph-storefront"></i></div>
+                            <div><div class="cw-title">สมรรถนะฝ่ายขาย</div><div class="cw-sub">Sales KPI Radar</div></div>
+                        </div>
+                        <div class="card-hero-stat">
+                            <div class="hero-icon yellow"><i class="ph-fill ph-trend-up"></i></div>
+                            <div><div class="hero-number">เติบโต +43.2%</div><div class="hero-label">แต่พึ่งพา Top 20% SKU มากเกินไป</div></div>
+                        </div>
+                        <div class="cw-canvas-wrap" style="height:200px"><canvas id="chartSalesPolar"></canvas></div>
+                        <div class="card-footnote"><span class="fn-success">✅ เติบโต 43.2%</span> | <span class="fn-danger">⚠ Top 20% SKU = 89.5%</span> ต้องกระจายสินค้า</div>
+                    </div>
+                    <!-- QC Stat Cards (แทน Doughnut) -->
+                    <div class="chart-widget" onclick="openCustomModal('dft')">
+                        <div class="cw-head">
+                            <div class="cw-icon" style="background:#ECFDF5;color:#059669"><i class="ph-fill ph-shield-check"></i></div>
+                            <div><div class="cw-title">สรุปคุณภาพ & การตลาด</div><div class="cw-sub">Quality & Marketing Summary</div></div>
+                        </div>
+                        <div class="stat-cards-grid" id="qc-stat-cards">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
